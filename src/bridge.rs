@@ -475,7 +475,7 @@ pub fn decode_observation(bytes: &[u8]) -> Result<Option<VisionObservation>, Err
 pub mod guest {
     use leptoskit_bridge::Error;
     use leptoskit_bridge::codec::Decoder;
-    use leptoskit_bridge::guest::Plugin;
+    use leptoskit_bridge::guest::Client;
 
     use super::{
         POLL_OBSERVATION, RuntimeStatus, START_SESSION, STATUS, STOP_SESSION, SessionConfig,
@@ -485,7 +485,7 @@ pub mod guest {
 
     /// Handle to the installed host MediaPipe plugin.
     #[derive(Clone, Copy)]
-    pub struct GuestMediaPipe(Plugin);
+    pub struct GuestMediaPipe(Client);
 
     impl GuestMediaPipe {
         /// Resolve the `"mediapipe"` plugin on the active bridge.
@@ -494,7 +494,7 @@ pub mod guest {
         ///
         /// Returns [`Error::Unavailable`] when the host did not register MediaPipe.
         pub fn new() -> Result<Self, Error> {
-            Plugin::resolve(super::NAME).map(Self)
+            Client::new(super::NAME).map(Self)
         }
 
         /// Query host MediaPipe capabilities.
