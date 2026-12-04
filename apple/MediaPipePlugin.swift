@@ -16,6 +16,7 @@ public final class MediaPipePlugin: NativePlugin {
     public let name = "mediapipe"
     public let methods: [UInt32] = [0, 1, 2, 3]
 
+    private let context: NativePluginContext?
     private let wireVersion: UInt32 = 1
     private var nextId: UInt32 = 1
     private var sessions: [UInt32: Session] = [:]
@@ -29,13 +30,19 @@ public final class MediaPipePlugin: NativePlugin {
         }
     }
 
-    public init() {}
+    public init() {
+        context = nil
+    }
+
+    public init(context: NativePluginContext) {
+        self.context = context
+    }
 
     public func invoke(method: UInt32, payload: NativeBuffer) async throws -> Data {
         guard !closed else { throw PluginError.cancelled }
         switch method {
         case 0:
-            guard payload.isEmpty else { throw PluginError.invalidArgument }
+            guard payload.count == 0 else { throw PluginError.invalidArgument }
             var out = Data()
             appendU32(&out, wireVersion)
             #if canImport(MediaPipeTasksVision)
@@ -47,7 +54,7 @@ public final class MediaPipePlugin: NativePlugin {
         case 1:
             #if canImport(MediaPipeTasksVision)
             var offset = 0
-            let data = Data(payload)
+            let data = payload.withUnsafeBytes { Data($0) }
             let version = try readU32(data, &offset)
             guard version == wireVersion else { throw PluginError.invalidArgument }
             let cameraSessionId = try readU32(data, &offset)
@@ -79,7 +86,7 @@ public final class MediaPipePlugin: NativePlugin {
             #endif
         case 2:
             var offset = 0
-            let data = Data(payload)
+            let data = payload.withUnsafeBytes { Data($0) }
             let id = try readU32(data, &offset)
             guard offset == data.count, sessions.removeValue(forKey: id) != nil else {
                 throw PluginError.invalidArgument
@@ -87,7 +94,7 @@ public final class MediaPipePlugin: NativePlugin {
             return Data()
         case 3:
             var offset = 0
-            let data = Data(payload)
+            let data = payload.withUnsafeBytes { Data($0) }
             let id = try readU32(data, &offset)
             guard offset == data.count, let session = sessions[id] else {
                 throw PluginError.invalidArgument

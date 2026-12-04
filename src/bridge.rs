@@ -659,7 +659,18 @@ mod host_impl {
     pub fn host_plugin(data_dir: &Path, cache_dir: &Path) -> HostMediaPipe {
         HostMediaPipe::new(data_dir, cache_dir)
     }
+
+    /// Fallible registration factory for generated native hosts, which apply
+    /// `?` to the value `rust-factory` returns.
+    ///
+    /// # Errors
+    ///
+    /// Currently infallible; the fallible shape preserves existing
+    /// [`host_plugin`] callers.
+    pub fn try_host_plugin(data_dir: &Path, cache_dir: &Path) -> Result<HostMediaPipe, Error> {
+        Ok(HostMediaPipe::new(data_dir, cache_dir))
+    }
 }
 
 #[cfg(feature = "leptoskit-host")]
-pub use host_impl::{HostMediaPipe, host_plugin};
+pub use host_impl::{HostMediaPipe, host_plugin, try_host_plugin};

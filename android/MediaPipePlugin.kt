@@ -100,14 +100,15 @@ class MediaPipePlugin(
         }
     }
 
-    override suspend fun invoke(method: Int, payload: ByteArray): ByteArray {
-        if (closed) throw PluginException.cancelled()
+    override suspend fun invoke(method: Int, payload: ByteBuffer): ByteArray {
+        if (closed) throw PluginException(PluginException.CANCELLED)
+        val bytes = ByteArray(payload.remaining()).also { payload.get(it) }
         return when (method) {
-            0 -> handleStatus(payload)
-            1 -> handleStartSession(payload)
-            2 -> handleStopSession(payload)
-            3 -> handlePollObservation(payload)
-            else -> throw PluginException.unavailable()
+            0 -> handleStatus(bytes)
+            1 -> handleStartSession(bytes)
+            2 -> handleStopSession(bytes)
+            3 -> handlePollObservation(bytes)
+            else -> throw PluginException(PluginException.UNAVAILABLE)
         }
     }
 
@@ -121,7 +122,7 @@ class MediaPipePlugin(
     }
 
     private fun handleStatus(payload: ByteArray): ByteArray {
-        if (payload.isNotEmpty()) throw PluginException.invalidArgument()
+        if (payload.isNotEmpty()) throw PluginException(PluginException.INVALID_ARGUMENT)
         val buf = ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN)
         buf.putInt(WIRE_VERSION)
         buf.putInt(0b111) // pose + object + gesture available via MediaPipe Tasks Vision SDK
@@ -131,7 +132,7 @@ class MediaPipePlugin(
     private fun handleStartSession(payload: ByteArray): ByteArray {
         val reader = WireReader(payload)
         val version = reader.readU32()
-        if (version != WIRE_VERSION) throw PluginException.invalidArgument()
+        if (version != WIRE_VERSION) throw PluginException(PluginException.INVALID_ARGUMENT)
         val cameraSessionId = reader.readU32()
         val flags = reader.readU32()
         val poseModel = reader.readString()
@@ -140,7 +141,7 @@ class MediaPipePlugin(
         val scoreThreshold = Float.fromBits(reader.readU32())
         val maxResults = reader.readU32()
         val allowLen = reader.readU32()
-        if (allowLen < 0 || allowLen > 128) throw PluginException.invalidArgument()
+        if (allowLen < 0 || allowLen > 128) throw PluginException(PluginException.INVALID_ARGUMENT)
         val allowlist = ArrayList<String>(allowLen)
         repeat(allowLen) { allowlist.add(reader.readString()) }
         reader.finish()
@@ -197,7 +198,7 @@ class MediaPipePlugin(
         val reader = WireReader(payload)
         val id = reader.readU32()
         reader.finish()
-        val session = sessions.remove(id) ?: throw PluginException.invalidArgument()
+        val session = sessions.remove(id) ?: throw PluginException(PluginException.INVALID_ARGUMENT)
         session.close()
         return ByteArray(0)
     }
@@ -206,7 +207,7 @@ class MediaPipePlugin(
         val reader = WireReader(payload)
         val id = reader.readU32()
         reader.finish()
-        val session = sessions[id] ?: throw PluginException.invalidArgument()
+        val session = sessions[id] ?: throw PluginException(PluginException.INVALID_ARGUMENT)
         return session.latest.getAndSet(null)
             ?: ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(0).array()
     }
@@ -214,7 +215,7 @@ class MediaPipePlugin(
     private fun requireModelFile(path: String) {
         val file = File(path)
         if (!file.isFile || !file.canRead()) {
-            throw PluginException.invalidArgument()
+            throw PluginException(PluginException.INVALID_ARGUMENT)
         }
     }
 
@@ -322,7 +323,7 @@ class MediaPipePlugin(
         private var pos = 0
 
         fun readU32(): Int {
-            if (pos + 4 > bytes.size) throw PluginException.invalidArgument()
+            if (pos + 4 > bytes.size) throw PluginException(PluginException.INVALID_ARGUMENT)
             val v = ByteBuffer.wrap(bytes, pos, 4).order(ByteOrder.LITTLE_ENDIAN).int
             pos += 4
             return v
@@ -330,14 +331,14 @@ class MediaPipePlugin(
 
         fun readString(): String {
             val len = readU32()
-            if (len < 0 || pos + len > bytes.size) throw PluginException.invalidArgument()
+            if (len < 0 || pos + len > bytes.size) throw PluginException(PluginException.INVALID_ARGUMENT)
             val s = String(bytes, pos, len, Charsets.UTF_8)
             pos += len
             return s
         }
 
         fun finish() {
-            if (pos != bytes.size) throw PluginException.invalidArgument()
+            if (pos != bytes.size) throw PluginException(PluginException.INVALID_ARGUMENT)
         }
     }
 

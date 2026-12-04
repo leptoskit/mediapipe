@@ -125,7 +125,7 @@ fn bridge_codec_and_host_plugin_round_trip() {
     use leptoskit_bridge::{Bytes, Error, Plugin};
     use mediapipe::bridge::{
         RuntimeStatus, START_SESSION, STATUS, SessionConfig, decode_observation,
-        encode_observation, host_plugin,
+        encode_observation, host_plugin, try_host_plugin,
     };
     use mediapipe::{
         BoundingBox, Category, Detection, GestureRecognizerResult, ObjectDetectorResult,
@@ -222,4 +222,11 @@ fn bridge_codec_and_host_plugin_round_trip() {
             Err(Error::Unavailable)
         );
     }
+
+    let mut fallible = try_host_plugin(Path::new("/tmp"), Path::new("/tmp"))
+        .expect("fallible host registration factory succeeds");
+    let fallible_status = fallible
+        .invoke(STATUS, Bytes::new())
+        .expect("fallible status");
+    assert_eq!(fallible_status, status_bytes);
 }
