@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
+this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.2.1](https://github.com/leptoskit/mediapipe/releases/tag/v0.2.1) (2026-12-04)
+
+### Fixes
+
+- **Upgrade leptoskit_bridge to 0.4.0.**
+  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #6](https://github.com/leptoskit/mediapipe/pull/6)
+- **Fix native host registration and plugin APIs.**
+  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #8](https://github.com/leptoskit/mediapipe/pull/8)
