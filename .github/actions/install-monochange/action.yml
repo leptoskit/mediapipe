@@ -1,5 +1,5 @@
 name: install-monochange
-description: Install the pinned SHA256-verified monochange v0.21.0 binary
+description: Install the pinned SHA256-verified monochange v0.26.0 binary
 
 runs:
   using: composite
@@ -18,9 +18,9 @@ runs:
         bin_dir="${CARGO_HOME:-$HOME/.cargo}/bin"
         mkdir -p "$bin_dir"
 
-        version="0.21.0"
+        version="0.26.0"
         url="https://github.com/monochange/monochange/releases/download/v${version}/monochange-x86_64-unknown-linux-musl-v${version}.tar.gz"
-        expected_sha256="96bcd4357a2e89167551022ca5e1243155465658f227f79b2a87dff33e066553"
+        expected_sha256="c58ffc059d3a3b2fd2dae306b25263098df0be134f12f3d18511dde04823a56c"
 
         tmp_dir="$(mktemp -d)"
         trap 'rm -rf "$tmp_dir"' EXIT
