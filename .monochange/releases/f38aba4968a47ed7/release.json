@@ -1,0 +1,303 @@
+{
+  "schema_version": "0.12",
+  "kind": "monochange.releaseRecord",
+  "created_at": "2026-12-11T09:09:20Z",
+  "command": "release",
+  "version": "0.2.1",
+  "versions": {
+    "mediapipe": "0.2.1"
+  },
+  "release_targets": [
+    {
+      "id": "mediapipe",
+      "kind": "package",
+      "version": "0.2.1",
+      "version_format": "primary",
+      "tag": true,
+      "release": true,
+      "tag_name": "v0.2.1",
+      "rendered_title": "v0.2.1 (2026-12-11)",
+      "rendered_changelog_title": "[0.2.1](https://github.com/leptoskit/mediapipe/releases/tag/v0.2.1) (2026-12-11)",
+      "members": [
+        "mediapipe"
+      ]
+    }
+  ],
+  "released_packages": [
+    "mediapipe"
+  ],
+  "changed_files": [
+    "CHANGELOG.md",
+    "Cargo.lock",
+    "Cargo.toml"
+  ],
+  "package_publications": [
+    {
+      "package": "mediapipe",
+      "ecosystem": "cargo",
+      "registry": "crates_io",
+      "version": "0.2.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "leptoskit/mediapipe",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "attestations": {
+        "require_registry_provenance": true
+      }
+    }
+  ],
+  "updated_changelogs": [
+    "CHANGELOG.md"
+  ],
+  "deleted_changesets": [
+    ".changeset/20261203112953-mediapipe.md",
+    ".changeset/20261204002932-mediapipe.md"
+  ],
+  "changesets": [
+    {
+      "path": ".changeset/20261203112953-mediapipe.md",
+      "summary": "Upgrade leptoskit_bridge to 0.4.0",
+      "details": null,
+      "targets": [
+        {
+          "id": "mediapipe",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "fix"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "15d1cabcaf1603bea3b6b3352e56e5d1e9f4824f",
+            "short_sha": "15d1cab",
+            "url": "https://github.com/leptoskit/mediapipe/commit/15d1cabcaf1603bea3b6b3352e56e5d1e9f4824f",
+            "authored_at": "2026-12-03T11:49:02Z",
+            "committed_at": "2026-12-03T11:49:02Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#6",
+            "title": "fix(deps): upgrade leptoskit_bridge to 0.4.0",
+            "url": "https://github.com/leptoskit/mediapipe/pull/6",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "15d1cabcaf1603bea3b6b3352e56e5d1e9f4824f",
+            "short_sha": "15d1cab",
+            "url": "https://github.com/leptoskit/mediapipe/commit/15d1cabcaf1603bea3b6b3352e56e5d1e9f4824f",
+            "authored_at": "2026-12-03T11:49:02Z",
+            "committed_at": "2026-12-03T11:49:02Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#6",
+            "title": "fix(deps): upgrade leptoskit_bridge to 0.4.0",
+            "url": "https://github.com/leptoskit/mediapipe/pull/6",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/20261204002932-mediapipe.md",
+      "summary": "Fix native host registration and plugin APIs",
+      "details": null,
+      "targets": [
+        {
+          "id": "mediapipe",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "fix"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "27938b59adc38a23dd544c8d2b3e92694404b3ec",
+            "short_sha": "27938b5",
+            "url": "https://github.com/leptoskit/mediapipe/commit/27938b59adc38a23dd544c8d2b3e92694404b3ec",
+            "authored_at": "2026-12-04T00:44:29Z",
+            "committed_at": "2026-12-04T00:44:29Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#8",
+            "title": "fix: align native hosts with LeptosKit 0.4 bridge APIs",
+            "url": "https://github.com/leptoskit/mediapipe/pull/8",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "27938b59adc38a23dd544c8d2b3e92694404b3ec",
+            "short_sha": "27938b5",
+            "url": "https://github.com/leptoskit/mediapipe/commit/27938b59adc38a23dd544c8d2b3e92694404b3ec",
+            "authored_at": "2026-12-04T00:44:29Z",
+            "committed_at": "2026-12-04T00:44:29Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#8",
+            "title": "fix: align native hosts with LeptosKit 0.4 bridge APIs",
+            "url": "https://github.com/leptoskit/mediapipe/pull/8",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    }
+  ],
+  "changelogs": [
+    {
+      "owner_id": "mediapipe",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.2.1](https://github.com/leptoskit/mediapipe/releases/tag/v0.2.1) (2026-12-11)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Upgrade leptoskit_bridge to 0.4.0.**\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #6](https://github.com/leptoskit/mediapipe/pull/6)",
+              "- **Fix native host registration and plugin APIs.**\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #8](https://github.com/leptoskit/mediapipe/pull/8)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.2.1](https://github.com/leptoskit/mediapipe/releases/tag/v0.2.1) (2026-12-11)\n\n### Fixes\n\n- **Upgrade leptoskit_bridge to 0.4.0.**\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #6](https://github.com/leptoskit/mediapipe/pull/6)\n- **Fix native host registration and plugin APIs.**\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #8](https://github.com/leptoskit/mediapipe/pull/8)"
+    }
+  ],
+  "provider": {
+    "kind": "github",
+    "owner": "leptoskit",
+    "repo": "mediapipe",
+    "host": null
+  }
+}
