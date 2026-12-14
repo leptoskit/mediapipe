@@ -109,9 +109,9 @@ dependencies = [
 
 [[package]]
 name = "leptoskit_bridge"
-version = "0.5.0"
+version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d6a546659c226cba5e48788de89dc5be359a20dcfcabbc21dee27da923a12fd8"
+checksum = "1e0503a1769dca7cac76c647f3b6b9ba4492e7e8e66ded48f03fcf493d5fecb6"
 dependencies = [
  "bytes",
  "leptoskit_log",
@@ -121,9 +121,9 @@ dependencies = [
 
 [[package]]
 name = "leptoskit_log"
-version = "0.5.0"
+version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "55b4dc80af7ec9cc7268f924882e62fb6a30a77652c35cbf86b5490dc3ff4bb5"
+checksum = "5119364da3a81aeba0b2ac192eb5e63640a06755229620deba0866e62b3775d9"
 dependencies = [
  "cc",
  "leptoskit_reactive",
@@ -132,9 +132,9 @@ dependencies = [
 
 [[package]]
 name = "leptoskit_reactive"
-version = "0.5.0"
+version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4958cb8587401c2d70077ab38a90b89e5093986cb371ada98e8aaec9a45d18c1"
+checksum = "9409d2e31b8a06741610e5e6cd799deebb0e021b832a603518f671224ecc5123"
 dependencies = [
  "parking_lot",
 ]
