@@ -187,9 +187,31 @@ jobs:
       - name: verify crate builds from its package archive
         run: cargo package --locked
 
+  # GitHub hides drafts from read-only tokens. Keep write access out of the crate publisher.
+  verify-release:
+    name: verify GitHub release
+    needs: resolve-revision
+    if: inputs.dry_run != true && github.repository_owner == 'leptoskit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: verify the draft release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --json tagName,isDraft --jq '"Release \(.tagName) exists (draft: \(.isDraft))."'; then
+            echo "::error::Could not verify release ${RELEASE_TAG}. Check release.yml and repository permissions." >&2
+            exit 1
+          fi
+
   publish-crates:
     name: publish crate
-    needs: [resolve-revision, validate]
+    needs: [resolve-revision, validate, verify-release]
     if: inputs.dry_run != true && github.repository_owner == 'leptoskit'
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -206,18 +228,6 @@ jobs:
 
       - name: install rust
         uses: $/.github/actions/rust
-
-      - name: verify the draft release exists
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          if ! gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
-            --json tagName,isDraft --jq '"Release \(.tagName) exists (draft: \(.isDraft))."'; then
-            echo "::error::Release ${RELEASE_TAG} does not exist; release.yml creates it before dispatching this workflow." >&2
-            exit 1
-          fi
 
       - name: request a crates.io credential via OIDC
         id: oidc
