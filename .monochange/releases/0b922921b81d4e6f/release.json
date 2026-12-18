@@ -1,0 +1,196 @@
+{
+  "schema_version": "0.12",
+  "kind": "monochange.releaseRecord",
+  "created_at": "2026-12-18T08:18:02Z",
+  "command": "release",
+  "version": "0.3.0",
+  "versions": {
+    "mediapipe_core": "0.3.0"
+  },
+  "release_targets": [
+    {
+      "id": "mediapipe_core",
+      "kind": "package",
+      "version": "0.3.0",
+      "version_format": "primary",
+      "tag": true,
+      "release": true,
+      "tag_name": "v0.3.0",
+      "rendered_title": "v0.3.0 (2026-12-18)",
+      "rendered_changelog_title": "[0.3.0](https://github.com/leptoskit/mediapipe/releases/tag/v0.3.0) (2026-12-18)",
+      "members": [
+        "mediapipe_core"
+      ]
+    }
+  ],
+  "released_packages": [
+    "mediapipe_core"
+  ],
+  "changed_files": [
+    "CHANGELOG.md",
+    "Cargo.lock",
+    "Cargo.toml"
+  ],
+  "package_publications": [
+    {
+      "package": "mediapipe_core",
+      "ecosystem": "cargo",
+      "registry": "crates_io",
+      "version": "0.3.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "leptoskit/mediapipe",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "attestations": {
+        "require_registry_provenance": true
+      }
+    }
+  ],
+  "updated_changelogs": [
+    "CHANGELOG.md"
+  ],
+  "deleted_changesets": [
+    ".changeset/rename-mediapipe-core.md"
+  ],
+  "changesets": [
+    {
+      "path": ".changeset/rename-mediapipe-core.md",
+      "summary": "Rename the Rust crate to mediapipe_core",
+      "details": "Update Cargo dependencies and Rust imports to `mediapipe_core`. To keep existing\n`mediapipe::` imports, add `package = \"mediapipe_core\"` to the dependency named\n`mediapipe`. The LeptosKit runtime plugin name and wire protocol are unchanged.",
+      "targets": [
+        {
+          "id": "mediapipe_core",
+          "kind": "package",
+          "bump": "major",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "breaking"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "72bc75d3312cb249b841d8a65e852b1046a0e5e9",
+            "short_sha": "72bc75d",
+            "url": "https://github.com/leptoskit/mediapipe/commit/72bc75d3312cb249b841d8a65e852b1046a0e5e9",
+            "authored_at": "2026-12-18T08:17:22Z",
+            "committed_at": "2026-12-18T08:17:22Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#14",
+            "title": "refactor!: rename the Rust package to mediapipe_core",
+            "url": "https://github.com/leptoskit/mediapipe/pull/14",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "72bc75d3312cb249b841d8a65e852b1046a0e5e9",
+            "short_sha": "72bc75d",
+            "url": "https://github.com/leptoskit/mediapipe/commit/72bc75d3312cb249b841d8a65e852b1046a0e5e9",
+            "authored_at": "2026-12-18T08:17:22Z",
+            "committed_at": "2026-12-18T08:17:22Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#14",
+            "title": "refactor!: rename the Rust package to mediapipe_core",
+            "url": "https://github.com/leptoskit/mediapipe/pull/14",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    }
+  ],
+  "changelogs": [
+    {
+      "owner_id": "mediapipe_core",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.3.0](https://github.com/leptoskit/mediapipe/releases/tag/v0.3.0) (2026-12-18)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Breaking Changes",
+            "collapsed": false,
+            "entries": [
+              "#### Rename the Rust crate to mediapipe_core\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #14](https://github.com/leptoskit/mediapipe/pull/14)\n\nUpdate Cargo dependencies and Rust imports to `mediapipe_core`. To keep existing\n`mediapipe::` imports, add `package = \"mediapipe_core\"` to the dependency named\n`mediapipe`. The LeptosKit runtime plugin name and wire protocol are unchanged."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.3.0](https://github.com/leptoskit/mediapipe/releases/tag/v0.3.0) (2026-12-18)\n\n### Breaking Changes\n\n#### Rename the Rust crate to mediapipe_core\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #14](https://github.com/leptoskit/mediapipe/pull/14)\n\nUpdate Cargo dependencies and Rust imports to `mediapipe_core`. To keep existing\n`mediapipe::` imports, add `package = \"mediapipe_core\"` to the dependency named\n`mediapipe`. The LeptosKit runtime plugin name and wire protocol are unchanged."
+    }
+  ],
+  "provider": {
+    "kind": "github",
+    "owner": "leptoskit",
+    "repo": "mediapipe",
+    "host": null
+  }
+}
