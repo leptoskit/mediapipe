@@ -18,7 +18,7 @@
 //! and is not affiliated with or endorsed by Google.
 //!
 //! ```
-//! use mediapipe::{OverlayTransform, PreviewFit, Size};
+//! use mediapipe_core::{OverlayTransform, PreviewFit, Size};
 //!
 //! let transform = OverlayTransform::new(
 //!     Size::new(100.0, 100.0),
@@ -29,7 +29,7 @@
 //! )?;
 //! let point = transform.map_normalized(0.25, 0.75);
 //! assert_eq!((point.x, point.y), (75.0, 75.0));
-//! # Ok::<(), mediapipe::OverlayError>(())
+//! # Ok::<(), mediapipe_core::OverlayError>(())
 //! ```
 
 #[cfg(any(feature = "leptoskit-guest", feature = "leptoskit-host"))]

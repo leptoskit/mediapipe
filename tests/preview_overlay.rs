@@ -1,4 +1,4 @@
-use mediapipe::{
+use mediapipe_core::{
     BoundingBox, NormalizedLandmark, NormalizedRect, OverlayError, OverlayTransform, Point,
     PreviewFit, Rect, Size,
 };
