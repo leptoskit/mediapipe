@@ -4,7 +4,7 @@ name: release
 # and cuts the tag, draft GitHub release, and publish dispatch once the release PR merges.
 #
 # A release is driven by changesets: a feature branch adds a changeset describing its version bump
-# (`monochange run change --package mediapipe --bump patch --reason "..."`), and this workflow
+# (`monochange run change --package mediapipe_core --bump patch --reason "..."`), and this workflow
 # keeps one release PR open summarizing what the next version contains. Merging that PR is what
 # cuts the release.
 #

@@ -73,7 +73,7 @@ ignored_paths = [
 # Packages
 # =============================================================================
 
-[package.mediapipe]
+[package.mediapipe_core]
 path = "."
 type = "cargo"
 tag = true
@@ -146,7 +146,7 @@ use = ["cargo/recommended"]
 # =============================================================================
 
 [cli.change]
-help_text = "Create a changeset for mediapipe"
+help_text = "Create a changeset for mediapipe_core"
 inputs = [
 	{ name = "interactive", type = "boolean", default = false, short = "i" },
 	{ name = "package", type = "string_list", required = true },

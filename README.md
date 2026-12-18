@@ -1,8 +1,22 @@
-# mediapipe
+# mediapipe_core
 
 MediaPipe Tasks `v1.0.0` data models, camera preview overlay mapping, SHA-256 verified model pinning, dynamic native C-API runtime, and LeptosKit runtime plugin.
 
 MediaPipe is a trademark of Google LLC. This project is independent software and is not affiliated with or endorsed by Google.
+
+## Rust dependency
+
+Use `mediapipe_core` as the Cargo package name and import types with
+`use mediapipe_core::{OverlayTransform, PreviewFit, Size};`. The LeptosKit
+runtime plugin still registers as `"mediapipe"`.
+
+To keep existing `use mediapipe::…` imports, alias the renamed package in
+`Cargo.toml`. For example, with a sibling checkout of this repository:
+
+```toml
+[dependencies]
+mediapipe = { package = "mediapipe_core", path = "../mediapipe" }
+```
 
 ## Modules & Features
 
@@ -32,7 +46,7 @@ Releases are managed with [monochange](https://crates.io/crates/monochange) chan
 1. Add a changeset on your feature branch:
 
    ```sh
-   monochange run change --package mediapipe --bump patch --reason "Describe the change"
+   monochange run change --package mediapipe_core --bump patch --reason "Describe the change"
    ```
 
 2. Every pull request runs `changeset-policy` (enforcing changesets for crate edits and posting a change-classification summary) and `release pr (simulated)` (rehearsing version bumps, changelog updates, and `Cargo.lock` refresh without committing).

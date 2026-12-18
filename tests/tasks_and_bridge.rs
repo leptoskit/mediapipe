@@ -1,4 +1,4 @@
-use mediapipe::{
+use mediapipe_core::{
     FramePacer, ImageFormat, MpImage, NormalizedLandmark, PoseJoint, RunningMode, TimestampTracker,
 };
 
@@ -65,7 +65,7 @@ fn pose_joint_indices_cover_blazepose_33() {
 #[cfg(feature = "model-cache")]
 #[test]
 fn model_cache_verifies_pin_and_rejects_tampering() {
-    use mediapipe::models::{
+    use mediapipe_core::models::{
         ModelCache, ModelError, ModelPin, efficientdet_lite0_pin, gesture_recognizer_pin,
         pose_landmarker_lite_pin, sha256_hex, yamnet_pin,
     };
@@ -109,7 +109,7 @@ fn model_cache_verifies_pin_and_rejects_tampering() {
 fn native_runtime_fails_closed_when_library_absent() {
     use std::path::Path;
 
-    use mediapipe::native::{NATIVE_ARTIFACTS, NativeError, NativeRuntime};
+    use mediapipe_core::native::{NATIVE_ARTIFACTS, NativeError, NativeRuntime};
 
     assert_eq!(NATIVE_ARTIFACTS.len(), 4);
     let err = NativeRuntime::load_from(Path::new("/nonexistent/libmediapipe.so"))
@@ -123,11 +123,11 @@ fn bridge_codec_and_host_plugin_round_trip() {
     use std::path::Path;
 
     use leptoskit_bridge::{Bytes, Error, Plugin};
-    use mediapipe::bridge::{
+    use mediapipe_core::bridge::{
         RuntimeStatus, START_SESSION, STATUS, SessionConfig, decode_observation,
         encode_observation, host_plugin, try_host_plugin,
     };
-    use mediapipe::{
+    use mediapipe_core::{
         BoundingBox, Category, Detection, GestureRecognizerResult, ObjectDetectorResult,
         PoseLandmarkerResult, VisionObservation,
     };
@@ -213,6 +213,7 @@ fn bridge_codec_and_host_plugin_round_trip() {
     );
 
     let mut plugin = host_plugin(Path::new("/tmp"), Path::new("/tmp"));
+    assert_eq!(plugin.name(), "mediapipe");
     let status_bytes = plugin.invoke(STATUS, Bytes::new()).expect("status");
     let status = RuntimeStatus::decode(&status_bytes).expect("decode status");
     assert_eq!(status.version, 1);
