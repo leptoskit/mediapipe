@@ -67,7 +67,7 @@ jobs:
 
       - name: run changeset policy
         if: ${{ env.VALIDATE == 'true' }}
-        uses: monochange/actions/changeset-policy@9a38cba7f11b10c228efce7d3a4015a92c922455 # v0.12.6
+        uses: monochange/actions/changeset-policy@2f87f22e513c4f1012ebeccf9f3e7f7121ed1336 # v0.13.0
         with:
           changed-paths: ${{ steps.changed.outputs.all_changed_files }}
           setup-monochange: false
@@ -76,7 +76,7 @@ jobs:
 
       - name: classify changes
         if: ${{ !cancelled() && env.VALIDATE == 'true' }}
-        uses: monochange/actions/change-classification@9a38cba7f11b10c228efce7d3a4015a92c922455 # v0.12.6
+        uses: monochange/actions/change-classification@2f87f22e513c4f1012ebeccf9f3e7f7121ed1336 # v0.13.0
         with:
           setup-monochange: false
           base: origin/${{ github.event.pull_request.base.ref }}
